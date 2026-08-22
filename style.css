@@ -345,40 +345,7 @@ body.light-mode .btn-glow-primary {
   box-shadow: 0 0 15px var(--accent-glow);
 }
 
-/* --- 4. SOCIALS --- */
-#socials {
-  padding: 0 0 60px 0;
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-}
-
-.social-icon {
-  color: var(--text-muted);
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--bg-surface);
-  border: var(--glass-border);
-  transition: all 0.3s ease;
-}
-
-.social-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-.social-icon:hover {
-  color: var(--accent-cyan);
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 20px var(--accent-glow);
-  transform: translateY(-5px);
-}
-
-/* --- 5. ABOUT & SHARDS --- */
+/* --- 4. ABOUT & SHARDS --- */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -452,7 +419,7 @@ body.light-mode .about-wall {
   text-align: justify;
 }
 
-/* --- 6. INTERESTS --- */
+/* --- 5. INTERESTS --- */
 .interests-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -503,7 +470,7 @@ body.light-mode .icon-wrapper {
   font-size: 0.95rem;
 }
 
-/* --- 7. ENGINE CORES (SKILLS) --- */
+/* --- 6. ENGINE CORES (SKILLS) --- */
 .engine-cores-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -587,7 +554,7 @@ body.light-mode .stack-item {
   box-shadow: 0 0 10px var(--accent-glow);
 }
 
-/* --- 8. PROJECTS (3D DECK) --- */
+/* --- 7. PROJECTS (3D DECK) --- */
 .project-deck {
   perspective: 1200px;
   display: grid;
@@ -684,7 +651,7 @@ body.light-mode .project-card-3d:hover {
   font-size: 0.9rem;
 }
 
-/* --- 9. CONTACT MODULE --- */
+/* --- 8. CONTACT MODULE --- */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
@@ -729,9 +696,14 @@ body.light-mode .contact-grid {
   color: var(--text-main);
 }
 
+.contact-text {
+  word-break: break-word; /* Prevents long emails from overflowing */
+}
+
 .contact-item i {
   width: 45px;
   height: 45px;
+  flex-shrink: 0; /* Prevents icon from squishing on mobile */
   background: var(--bg-dark);
   display: flex;
   align-items: center;
@@ -815,7 +787,7 @@ body.light-mode .input-group textarea {
   margin-top: 10px;
 }
 
-/* --- 10. FOOTER & FIXED ELEMENTS --- */
+/* --- 9. FOOTER & FIXED ELEMENTS --- */
 footer {
   text-align: center;
   padding: 30px;
@@ -913,7 +885,7 @@ body.light-mode .toast {
   justify-content: center;
   height: 35px;
   width: 35px;
-  background: var(--accent-cyan);
+  background-color: var(--accent-cyan);
   color: var(--bg-dark);
   font-size: 20px;
   border-radius: 50%;
@@ -956,7 +928,7 @@ body.light-mode .toast {
 .toast.error .check { background: #ff3333; color: white;}
 .toast.error .check::before { content: "\f00d"; }
 
-/* --- 11. SCROLLBAR --- */
+/* --- 10. SCROLLBAR --- */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -976,7 +948,9 @@ html {
   scrollbar-color: var(--bg-surface) var(--bg-dark);
 }
 
-/* --- 12. RESPONSIVE DESIGN --- */
+/* --- 11. RESPONSIVE DESIGN --- */
+
+/* Tablet Adjustments */
 @media (max-width: 992px) {
   .hero-grid,
   .about-grid,
@@ -1005,9 +979,15 @@ html {
     transform: none; /* Disable 3D tilt on smaller screens */
   }
 
+  /* Stack Contact Form Correctly */
   .contact-info-panel {
     border-right: none;
     border-bottom: var(--glass-border);
+    padding: 40px 30px;
+  }
+  
+  .contact-form {
+    padding: 40px 30px;
   }
   
   .shard-card {
@@ -1020,6 +1000,7 @@ html {
   }
 }
 
+/* Mobile Adjustments */
 @media (max-width: 768px) {
   .nav-links {
     display: none;
@@ -1078,5 +1059,21 @@ html {
   
   .tech-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Perfect Mobile Spacing for Contact Section */
+  .contact-info-panel, 
+  .contact-form {
+    padding: 30px 20px;
+  }
+  
+  .contact-item {
+    font-size: 0.95rem;
+  }
+
+  .contact-item i {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
   }
 }
