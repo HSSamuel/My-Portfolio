@@ -692,12 +692,13 @@ body.light-mode .contact-grid {
   display: flex;
   align-items: center;
   gap: 15px;
-  font-size: 1.05rem;
   color: var(--text-main);
 }
 
+/* Responsive, single-line text constraint for email and other contact info */
 .contact-text {
-  word-break: break-word; /* Prevents long emails from overflowing */
+  white-space: nowrap; 
+  font-size: clamp(0.75rem, 3.5vw, 1.05rem); /* Smoothly shrinks down on mobile to prevent wrapping */
 }
 
 .contact-item i {
@@ -793,11 +794,14 @@ footer {
   padding: 30px;
   color: var(--text-muted);
   font-size: 0.95rem;
-  border-top: var(--glass-border);
-  background: rgba(7, 9, 14, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separation line */
+  background: #000000; /* Pure Black Footer */
 }
+
+/* Kept black in light mode to maintain contrast, but ensured text is visible */
 body.light-mode footer {
-  background: var(--bg-surface);
+  background: #000000;
+  color: #94a3b8; 
 }
 
 .back-to-top {
@@ -885,7 +889,7 @@ body.light-mode .toast {
   justify-content: center;
   height: 35px;
   width: 35px;
-  background-color: var(--accent-cyan);
+  background: var(--accent-cyan);
   color: var(--bg-dark);
   font-size: 20px;
   border-radius: 50%;
@@ -1068,7 +1072,7 @@ html {
   }
   
   .contact-item {
-    font-size: 0.95rem;
+    gap: 10px; /* Bring icon closer to text on mobile */
   }
 
   .contact-item i {
